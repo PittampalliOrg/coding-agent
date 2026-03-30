@@ -3,6 +3,9 @@ import { Mastra } from '@mastra/core/mastra';
 import { LibSQLStore } from '@mastra/libsql';
 import { PinoLogger } from '@mastra/loggers';
 import { codingAgent } from './agents/coding-agent';
+import { createLogger } from './logger';
+
+const logger = createLogger('Mastra');
 
 export const mastra = new Mastra({
   agents: { codingAgent },
@@ -26,3 +29,5 @@ export const mastra = new Mastra({
     },
   }),
 });
+
+logger.info('Mastra instance initialised', { storage: 'LibSQLStore', agentIds: Object.keys(mastra.agents ?? {}) });
